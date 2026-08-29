@@ -191,6 +191,7 @@ rareCNSFuses <- c(
   "PAX7--FOXO1",
   "FUS--TFCP2",
   "EWSR1--TFCP2",
+  "EWSR1--PLAGL1",
   "FUS--ETV4",
   "FET--CREB" 
 )
