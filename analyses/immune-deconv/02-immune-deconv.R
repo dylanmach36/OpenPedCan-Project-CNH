@@ -1,11 +1,10 @@
+quantiseq_output <- readRDS("OpenPedCan-Project-CNH/analyses/immune-deconv/results/quantiseq_output.rds")
+
 data_mb <- quantiseq_output |>
   filter(cancer_group == "Medulloblastoma")
 
-kruskal.test(data_mb$fraction, data_mb$molecular_subtype)
-
-ggplot(data_mb, aes(x = molecular_subtype, y = fraction, fill = molecular_subtype)) +
-  geom_violin() 
-
-ggplot(data_mb, aes(x = molecular_subtype, y = fraction, fill = molecular_subtype)) +
-  geom_violin() +
-  ylim(0.01, 1)
+jpeg(filename = "OpenPedCan-Project-CNH/analyses/immune-deconv/ImmuneCellDistrAcrossMedulloblastomaTypes.jpg", res = 300, width = 2000, height = 2000)
+ggplot(data_mb, aes(fill=cell_type, y=fraction, x=molecular_subtype)) + 
+  geom_bar(position = "dodge", stat="identity") + 
+  labs(x = "Medulloblastoma Type", y = "QuanTIseq Fraction", fill = "Immune Cell Type")
+dev.off()
